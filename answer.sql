@@ -1,0 +1,70 @@
+-- ============================================================
+-- WEEK 8 ASSIGNMENT: MySQL DATABASE BACKUP AND RESTORE
+-- File: answer.sql
+--
+-- IMPORTANT:
+-- These are MySQL command-line (terminal) commands, not SQL
+-- statements to run in the MySQL Workbench query editor.
+-- Run each command in Command Prompt, PowerShell, or a terminal
+-- where the MySQL bin directory is available.
+-- ============================================================
+
+
+-- ------------------------------------------------------------
+-- QUESTION 1: CREATING A COMPLETE BACKUP OF THE sales DATABASE
+-- ------------------------------------------------------------
+-- Command to run in your system terminal:
+--
+-- mysqldump -u root -p sales > sales_backup.sql
+--
+-- Explanation:
+-- mysqldump exports the database structure and its data.
+-- -u root specifies root as the MySQL username.
+-- -p prompts for the MySQL password.
+-- sales is the database being backed up.
+-- > redirects the exported SQL output into sales_backup.sql.
+--
+-- Why regular backups are important:
+-- Regular backups help recover information after accidental
+-- deletion, hardware failure, database corruption, or other
+-- unexpected incidents. They reduce data loss and downtime.
+
+
+-- ------------------------------------------------------------
+-- QUESTION 2: BACKING UP ALL DATABASES ON THE SERVER
+-- ------------------------------------------------------------
+-- Command to run in your system terminal:
+--
+-- mysqldump -u root -p --all-databases > all_databases_backup.sql
+--
+-- Explanation:
+-- --all-databases instructs mysqldump to export every database
+-- on the MySQL server.
+-- -u root specifies the MySQL root username.
+-- -p prompts for the password.
+-- > saves the output in all_databases_backup.sql.
+--
+-- Why this is important before migration:
+-- Backing up all databases helps ensure that every database's
+-- tables and data can be transferred to the new server. It
+-- reduces the risk of leaving behind important information and
+-- provides a recovery point if the migration fails.
+--
+-- Note:
+-- The backup should be checked and a test restore performed
+-- before relying on it. Server users, privileges, events, and
+-- routines should also be reviewed as part of migration planning.
+
+
+-- ------------------------------------------------------------
+-- OPTIONAL RESTORE COMMANDS (run in your system terminal)
+-- ------------------------------------------------------------
+-- Restore the sales database backup into an existing sales database:
+--
+-- mysql -u root -p sales < sales_backup.sql
+--
+-- Restore the all-databases backup:
+--
+-- mysql -u root -p < all_databases_backup.sql
+--
+-- ============================================================
